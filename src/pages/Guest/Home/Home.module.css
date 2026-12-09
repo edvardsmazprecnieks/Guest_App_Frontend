@@ -1,0 +1,13 @@
+.welcome {
+	font-size: var(--text-xl);
+	text-align: center;
+}
+
+.button {
+	display: block;
+	margin: var(--space-5) auto;
+}
+
+.selectionContainer {
+	margin: var(--space-6) 0 var(--space-6) 0;
+}

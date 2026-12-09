@@ -1,0 +1,33 @@
+:root {
+	--font-title: "Playfair Display Variable", Georgia, serif;
+	--font-logo: "Josefin Sans Variable", system-ui, sans-serif;
+	--font-button: "Josefin Sans Variable", system-ui, sans-serif;
+	--font-ui: "Playfair Display Variable", Georgia, serif;
+
+	--color-neutral: 156 163 175;
+	--color-text: 0 0 0;
+	--color-header-bg: rgb(var(--color-neutral) / 0.2);
+	--color-button-bg: rgb(var(--color-neutral) / 0.4);
+	--color-button-hover: rgb(var(--color-neutral) / 0.6);
+	--color-button-active: rgb(var(--color-neutral) / 0.7);
+
+	--text-xs: 0.7rem;
+	--text-small: 0.85rem;
+	--text-normal: 1rem;
+	--text-form-label: 1.2rem;
+	--text-label: 1.2rem;
+	--text-lg: 1.5rem;
+	--text-xl: 1.75rem;
+	--text-xxl: 2rem;
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.6rem;
+	--space-4: 1.25rem;
+	--space-5: 2rem;
+	--space-6: 4rem;
+}
+
+body {
+	font-family: var(--font-ui);
+}

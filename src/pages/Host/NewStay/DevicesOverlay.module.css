@@ -1,0 +1,65 @@
+.overlay {
+	position: fixed;
+	inset: 0;
+	background-color: rgba(255, 255, 255, 0.75);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1000;
+}
+
+.devicesOverlay {
+	background-color: #ffffff;
+	padding: 2rem;
+	border: 2px black solid;
+	border-radius: 8px;
+	min-width: 300px;
+}
+
+.number {
+	width: 2ch;
+	box-sizing: content-box;
+	appearance: textfield;
+}
+
+.devicesTable {
+	margin-inline: auto;
+	margin-bottom: var(--space-3);
+	font-family: var(--font-ui);
+	font-size: var(--text-normal);
+}
+
+.devicesTable,
+.devicesTable th,
+.devicesTable td {
+	border: 1px solid black;
+	border-collapse: collapse;
+}
+
+.devicesTable th,
+.devicesTable td {
+	padding: var(--space-2);
+}
+
+.checkboxCell {
+	text-align: center;
+}
+
+.trLimit td {
+	border-top-style: hidden;
+}
+
+.tdLimitText {
+	text-align: right;
+	font-size: var(--text-small);
+	font-family: var(--font-ui);
+}
+
+.buttonsRow {
+	display: flex;
+	justify-content: center;
+}
+
+.buttonsRow button {
+	margin: var(--space-3);
+}

@@ -1,0 +1,16 @@
+.topBar {
+	display: grid;
+	grid-template-columns: 1fr 3fr 1fr;
+	align-items: center;
+	text-align: center;
+}
+
+.button {
+	border: none;
+	margin: 1px;
+}
+
+.applyButton {
+	display: block;
+	margin-inline: auto;
+}

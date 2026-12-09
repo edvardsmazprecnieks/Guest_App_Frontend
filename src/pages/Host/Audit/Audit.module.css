@@ -1,0 +1,62 @@
+.titleBar {
+	display: grid;
+	grid-template-columns: 1fr 4fr 1fr;
+	align-items: center;
+}
+
+.titleBar h2 {
+	font-size: var(--text-lg);
+	grid-column: 2;
+	text-align: center;
+}
+
+.refreshButton {
+	grid-column: 3;
+}
+
+.button,
+.refreshButton {
+	margin: 1px;
+}
+
+.filterBar {
+	margin: var(--space-2);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.search input,
+.resultFilter select {
+	margin-left: var(--space-2);
+}
+
+.table {
+	width: 100%;
+	text-align: center;
+	margin-top: var(--space-4);
+}
+
+.table,
+.table tr,
+.table th,
+.table td {
+	border: 3px solid var(--color-button-bg);
+	border-collapse: collapse;
+}
+
+.table th,
+.table td {
+	font-family: var(--font-ui);
+	font-size: var(--text-normal);
+}
+
+.previousAndNextContainer {
+	display: flex;
+	justify-content: center;
+	margin: var(--space-5);
+}
+
+.previousAndNextContainer p {
+	margin: var(--space-2);
+}

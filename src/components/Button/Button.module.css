@@ -1,0 +1,19 @@
+.button {
+	font-family: var(--font-button);
+	font-size: var(--text-normal);
+	color: var(--color-text);
+	text-decoration: none;
+	border: none;
+	padding: var(--space-3);
+	background-color: var(--color-button-bg);
+	text-align: center;
+	cursor: pointer;
+}
+
+.button:hover {
+	background-color: var(--color-button-hover);
+}
+
+.button:active {
+	background-color: var(--color-button-active);
+}

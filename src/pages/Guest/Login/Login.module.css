@@ -1,0 +1,40 @@
+.welcome {
+	font-size: var(--text-xl);
+	text-align: center;
+}
+
+.form {
+	width: 100%;
+}
+
+.form > div {
+	width: 100%;
+}
+
+.emailLine {
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr 4fr;
+	margin-top: 5rem;
+}
+
+.emailLine label {
+	font-size: var(--text-form-label);
+	align-self: center;
+}
+
+.emailLine input {
+	border: 1px black solid;
+	font-size: var(--text-form-label);
+	font-family: var(--font-ui);
+}
+
+.button {
+	display: block;
+	margin: var(--space-5) auto;
+}
+
+.codeTitle {
+	font-size: var(--text-lg);
+	text-align: center;
+}

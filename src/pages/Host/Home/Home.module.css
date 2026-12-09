@@ -1,0 +1,51 @@
+.homePage {
+	margin: var(--space-2);
+}
+
+.topBar {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	width: 100%;
+	margin-top: var(--space-5);
+}
+
+.topBar h2 {
+	grid-column: 2;
+	justify-self: center;
+	margin: 0;
+	font-family: var(--font-title);
+	font-size: var(--text-xxl);
+}
+
+.currentTime {
+	grid-column: 3;
+	justify-self: end;
+	margin: var(--space-1);
+}
+
+.currentTime p {
+	font-family: var(--font-ui);
+	font-size: var(--text-normal);
+}
+
+.tableHeadingBar {
+	display: grid;
+	grid-template-columns: 4fr 1fr;
+	align-items: center;
+	width: 100%;
+	margin-top: var(--space-5);
+	margin-bottom: var(--space-5);
+}
+
+.tableHeadingBar h3 {
+	grid-column: 1;
+	justify-self: left;
+	margin: 0;
+	font-family: var(--font-title);
+	font-size: var(--text-lg);
+}
+
+.button {
+	margin: 1px;
+}

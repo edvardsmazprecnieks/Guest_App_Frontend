@@ -1,0 +1,64 @@
+.searchAndDateBar {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: center;
+	width: 100%;
+	margin-top: var(--space-5);
+	margin-bottom: var(--space-5);
+}
+.searchAndDateBar div {
+	display: flex;
+	align-items: stretch;
+}
+.dateBar {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.dateBar input {
+	font-size: var(--text-form-label);
+	font-family: var(--font-ui);
+	color: var(--color-text);
+	box-sizing: border-box;
+	border: 1px solid rgb(156 163 175 / 0.6);
+	border-radius: 6px;
+}
+
+.tableHeadingBar {
+	display: grid;
+	grid-template-columns: 3fr 1fr;
+	align-items: center;
+	width: 100%;
+	margin-top: var(--space-5);
+	margin-bottom: var(--space-5);
+}
+
+.tableHeadingBar h3 {
+	grid-column: 1;
+	justify-self: left;
+	margin: 0;
+	font-family: var(--font-title);
+	font-size: var(--text-lg);
+}
+
+.button {
+	margin: 1px;
+}
+
+.searchAndDateBar button {
+	margin-left: var(--space-2);
+}
+
+.dateBar p {
+	margin-right: var(--space-2);
+}
+
+.previousAndNextContainer {
+	display: flex;
+	justify-content: center;
+	margin: var(--space-5);
+}
+
+.previousAndNextContainer p {
+	margin: var(--space-2);
+}

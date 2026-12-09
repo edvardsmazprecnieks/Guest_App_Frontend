@@ -1,0 +1,65 @@
+.stayConfirmed {
+	margin: var(--space-2);
+}
+
+.title {
+	font-family: var(--font-title);
+	font-size: var(--text-lg);
+	text-align: center;
+}
+
+.stayConfirmed p {
+	font-size: var(--text-label);
+	font-family: var(--font-ui);
+}
+
+.deviceTitleLine {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-2);
+	margin-bottom: var(--space-2);
+}
+
+.deviceLine p {
+	display: inline;
+	margin: 0;
+}
+
+.deviceSection {
+	margin: var(--space-5) 0;
+	gap: var(--space-2);
+}
+
+.stayConfirmed h3 {
+	font-size: 1.3rem;
+	align-self: center;
+	margin: 0;
+}
+
+.wifiSection {
+	display: flex;
+	flex-direction: row;
+	gap: var(--space-5);
+	margin: var(--space-2) 0;
+	border: 1px black solid;
+	width: fit-content;
+	padding: var(--space-1);
+}
+
+.linkSection {
+	text-align: center;
+}
+
+.button {
+	align-self: center;
+	margin: var(--space-2);
+}
+
+.deviceTitleLine .button {
+	align-self: auto;
+	margin: 0;
+}
+
+p.instructions {
+	font-size: var(--text-normal);
+}

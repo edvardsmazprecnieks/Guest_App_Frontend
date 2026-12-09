@@ -1,0 +1,35 @@
+.stayConfirmed {
+	margin: var(--space-2);
+}
+
+.title {
+	font-family: var(--font-title);
+	font-size: var(--text-lg);
+	text-align: center;
+}
+
+.stayConfirmed p {
+	font-size: var(--text-label);
+	font-family: var(--font-ui);
+}
+
+.deviceLine p {
+	display: inline;
+	margin: 0;
+}
+
+.deviceSection {
+	margin-top: var(--space-5);
+}
+
+.deviceSection h3 {
+	font-size: 1.3rem;
+}
+
+.linkSection {
+	text-align: center;
+}
+
+.button {
+	align-self: center;
+}
