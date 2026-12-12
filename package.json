@@ -16,7 +16,7 @@
 		"cover 90%, cover 90% in alt-EU, Last 2 versions, not dead, not op_mini all, node 26.6"
 	],
 	"dependencies": {
-		"@fontsource-variable/inter": "^5.3.1",
+		"@fontsource-variable/inter": "^5.3.2",
 		"@fontsource-variable/josefin-sans": "^5.3.1",
 		"@fontsource-variable/playfair-display": "^5.3.1",
 		"react": "^19.3.1",
@@ -24,7 +24,7 @@
 		"react-router": "^8.5.4"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.10",
+		"@biomejs/biome": "^2.6.11",
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
