@@ -1,14 +1,15 @@
 import { Route, Routes } from 'react-router';
 import GuestLayout from './features/Guest/GuestLayout.tsx';
 import HostLayout from './features/Host/HostLayout.tsx';
+import LoginCode from './features/Login/LoginCode.tsx';
 import Controls from './pages/Guest/Controls/Controls.tsx';
 import GuestHome from './pages/Guest/Home/Home.tsx';
 import Info from './pages/Guest/Info/Info.tsx';
-import Login from './pages/Guest/Login/Login.tsx';
-import LoginCode from './pages/Guest/Login/LoginCode.tsx';
+import GuestLogin from './pages/Guest/Login/GuestLogin.tsx';
 import AllGuests from './pages/Host/AllGuests/AllGuests.tsx';
 import Audit from './pages/Host/Audit/Audit.tsx';
 import HostHome from './pages/Host/Home/Home.tsx';
+import HostLogin from './pages/Host/Login/HostLogin.tsx';
 import NewStay from './pages/Host/NewStay/NewStay.tsx';
 import StayConfirmed from './pages/Host/NewStay/StayConfirmed.tsx';
 import Stay from './pages/Host/Stay/Stay.tsx';
@@ -20,6 +21,8 @@ function App() {
 			<Route path="/" element={<Landing />} />
 			<Route path="/host" element={<HostLayout />}>
 				<Route index element={<HostHome />} />
+				<Route path="login" element={<HostLogin />} />
+				<Route path="login/verify" element={<LoginCode />} />
 				<Route path="add-stay" element={<NewStay />} />
 				<Route path="stay/:id" element={<Stay />} />
 				<Route path="confirmed/:id" element={<StayConfirmed />} />
@@ -28,7 +31,7 @@ function App() {
 			</Route>
 			<Route path="/guest" element={<GuestLayout />}>
 				<Route index element={<GuestHome />} />
-				<Route path="login" element={<Login />} />
+				<Route path="login" element={<GuestLogin />} />
 				<Route path="login/verify" element={<LoginCode />} />
 				<Route path="home-info" element={<Info />} />
 				<Route path="controls" element={<Controls />} />

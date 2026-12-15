@@ -1,6 +1,7 @@
 .welcome {
 	font-size: var(--text-xl);
 	text-align: center;
+	font-family: var(--font-title);
 }
 
 .form {
@@ -37,4 +38,24 @@
 .codeTitle {
 	font-size: var(--text-lg);
 	text-align: center;
+	font-family: var(--font-title);
+}
+
+@media (min-width: 768px) {
+	.form {
+		width: auto;
+		margin-inline: auto;
+		max-width: 80%;
+	}
+
+	.formContainer {
+		gap: var(--space-2) var(--space-3);
+		align-items: center;
+		width: 100%;
+		margin-top: var(--space-6);
+	}
+
+	.emailLine {
+		margin-top: var(--space-5);
+	}
 }

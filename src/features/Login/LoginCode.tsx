@@ -1,4 +1,4 @@
-import Button from '../../../components/Button/Button.tsx';
+import Button from '../../components/Button/Button.tsx';
 import styles from './Login.module.css';
 
 function LoginCode() {
@@ -8,7 +8,7 @@ function LoginCode() {
 				Enter the code received in the e-mail
 			</p>
 			<form className={styles.form}>
-				<div>
+				<div className={styles.formContainer}>
 					<div className={styles.emailLine}>
 						<label htmlFor="code">Code</label>
 						<input

@@ -1,12 +1,12 @@
 import Button from '../../../components/Button/Button.tsx';
-import styles from './Login.module.css';
+import styles from '../../../features/Login/Login.module.css';
 
-function Login() {
+function GuestLogin() {
 	return (
 		<div>
 			<h2 className={styles.welcome}>Welcome, Guest!</h2>
 			<form className={styles.form}>
-				<div>
+				<div className={styles.formContainer}>
 					<div className={styles.emailLine}>
 						<label htmlFor="email">E-mail</label>
 						<input type="email" id="email" name="email" />
@@ -20,4 +20,4 @@ function Login() {
 	);
 }
 
-export default Login;
+export default GuestLogin;
