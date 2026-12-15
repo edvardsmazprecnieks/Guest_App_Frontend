@@ -1,45 +1,25 @@
 import { Fragment, useState } from 'react';
 import Button from '../../../components/Button/Button.tsx';
+import type { Entity } from '../../../services/Entities/entities.api.ts';
 import styles from './DevicesOverlay.module.css';
 
 interface DevicesOverlayProps {
+	devices: Entity[] | null;
+	error: string | null;
 	initialSelected: string[];
 	onConfirm: (nextSelected: string[]) => void;
 	onCancel: () => void;
 }
 
-interface Device {
-	id: string;
-	name: string;
-	room: string;
-	limit?: { min: number; max: number };
-}
-
-const devices: Device[] = [
-	{
-		id: 'bedroom-heating',
-		name: 'Bedroom Heating',
-		room: 'Bedroom',
-		limit: { min: 15, max: 30 },
-	},
-	{
-		id: 'bedroom-light',
-		name: 'Bedroom light',
-		room: 'Bedroom',
-	},
-	{
-		id: 'washing-machine',
-		name: 'Washing machine',
-		room: 'Bathroom',
-	},
-];
-
 function DevicesOverlay({
+	devices,
+	error,
 	initialSelected,
 	onConfirm,
 	onCancel,
 }: DevicesOverlayProps) {
 	const [selected, setSelected] = useState(initialSelected);
+	const loading = devices === null && error === null;
 
 	function setDeviceSelected(id: string, checked: boolean) {
 		setSelected((previous) =>
@@ -52,23 +32,23 @@ function DevicesOverlay({
 	return (
 		<div className={styles.overlay}>
 			<div className={styles.devicesOverlay}>
+				{loading && <p>Loading devices..</p>}
+				{error && <p>{Error}</p>}
 				<table className={styles.devicesTable}>
 					<thead>
 						<tr>
 							<th scope="col">Device name</th>
-							<th scope="col">Room</th>
 							<th scope="col">Select</th>
 						</tr>
 					</thead>
 					<tbody>
-						{devices.map(({ id, name, room, limit }) => {
+						{devices.map(({ id, name, limit }) => {
 							const isSelected = selected.includes(id);
 
 							return (
 								<Fragment key={id}>
 									<tr>
 										<td>{name}</td>
-										<td>{room}</td>
 										<td className={styles.checkboxCell}>
 											<input
 												type="checkbox"
@@ -87,7 +67,6 @@ function DevicesOverlay({
 
 									{isSelected && limit && (
 										<tr className={styles.trLimit}>
-											<td></td>
 											<td className={styles.tdLimitText}>
 												limits
 											</td>

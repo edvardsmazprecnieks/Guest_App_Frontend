@@ -1,5 +1,5 @@
-import styles from './Login.module.css';
 import Button from '../../../components/Button/Button.tsx';
+import styles from './Login.module.css';
 
 function Login() {
 	return (
