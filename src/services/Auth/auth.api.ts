@@ -3,9 +3,17 @@ const API_URL = import.meta.env.VITE_API_URL ?? '/api';
 type StartLoginResult =
 	{ ok: true; data: { challenge: string } } | { ok: false; error: string };
 
+type VerifyLoginResult = { ok: true } | { ok: false; error: string };
+
+export type SessionUser = {
+	id: number;
+	email: string;
+};
+
 export async function startLogin(email: string): Promise<StartLoginResult> {
 	const response = await fetch(`${API_URL}/auth/email/start`, {
 		method: 'POST',
+		credentials: 'include',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({ email }),
 	});
@@ -31,14 +39,13 @@ export async function startLogin(email: string): Promise<StartLoginResult> {
 	};
 }
 
-type VerifyLoginResult = { ok: true } | { ok: false; error: string };
-
 export async function verifyLogin(
 	challenge: string,
 	code: string,
 ): Promise<VerifyLoginResult> {
 	const response = await fetch(`${API_URL}/auth/email/verify`, {
 		method: 'POST',
+		credentials: 'include',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({ challenge, code }),
 	});
@@ -51,4 +58,15 @@ export async function verifyLogin(
 	}
 
 	return { ok: true };
+}
+
+export async function getCurrentUser(): Promise<SessionUser | null> {
+	const res = await fetch(`${API_URL}/auth/me`, {
+		method: 'GET',
+		credentials: 'include',
+		headers: { 'Content-Type': 'application/json' },
+	});
+	if (res.status === 401) return null;
+	if (!res.ok) throw new Error('Authentication check failed');
+	return (await res.json()).user;
 }
