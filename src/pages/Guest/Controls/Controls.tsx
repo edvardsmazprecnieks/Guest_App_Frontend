@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useOutletContext, useParams } from 'react-router';
+import { useOutletContext } from 'react-router';
 import Button from '../../../components/Button/Button.tsx';
 import Heating from '../../../components/Control/Heating.tsx';
 import OnOff from '../../../components/Control/OnOff.tsx';
