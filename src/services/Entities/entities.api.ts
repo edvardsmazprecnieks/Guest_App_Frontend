@@ -1,6 +1,12 @@
 const API_URL = import.meta.env.VITE_API_URL ?? '/api';
 
-export type Entity = { entityId: string; friendlyName: string };
+export type Entity = {
+	id?: number;
+	entityId: string;
+	friendlyName: string;
+	type?: string;
+	state?: { state?: string } | null;
+};
 
 export async function getStates(): Promise<Entity[]> {
 	const res = await fetch(`${API_URL}/states`);

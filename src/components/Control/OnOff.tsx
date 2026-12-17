@@ -1,15 +1,27 @@
 import Button from '../Button/Button.tsx';
 import styles from './Control.module.css';
 
-export default function OnOff() {
+type OnOffProps = {
+	name: string;
+	current: string;
+	desired: 'on' | 'off';
+	onChange: (state: 'on' | 'off') => void;
+};
+
+export default function OnOff({
+	name,
+	current,
+	desired,
+	onChange,
+}: OnOffProps) {
 	return (
 		<div className={styles.container}>
-			<h3>Bedroom Light</h3>
+			<h3>{name}</h3>
 			<table>
 				<tbody>
 					<tr>
 						<td>Current state</td>
-						<td>On</td>
+						<td>{current}</td>
 					</tr>
 				</tbody>
 			</table>
@@ -17,13 +29,15 @@ export default function OnOff() {
 				<Button
 					type="button"
 					className={`${styles.button} ${styles.textButton}`}
+					onClick={() => onChange('off')}
 				>
 					Off
 				</Button>
-				<p>On</p>
+				<p>{desired === 'on' ? 'On' : 'Off'}</p>
 				<Button
 					type="button"
 					className={`${styles.button} ${styles.textButton}`}
+					onClick={() => onChange('on')}
 				>
 					On
 				</Button>

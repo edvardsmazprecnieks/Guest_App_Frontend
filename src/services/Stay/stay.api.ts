@@ -92,3 +92,9 @@ export async function replaceStayEntities(
 
 	if (!res.ok) throw new Error('Entity exchange failed');
 }
+
+export async function getGuestStayByUserId(userId: number) {
+	const res = await fetch(`${API_URL}/guest/stay/${userId}`);
+	if (!res.ok) throw new Error('Failed to fetch stay');
+	return res.json();
+}
