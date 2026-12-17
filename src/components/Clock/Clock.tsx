@@ -1,13 +1,5 @@
 import { useEffect, useState } from 'react';
-
-const timeFormat = new Intl.DateTimeFormat('de-DE', {
-	day: '2-digit',
-	month: '2-digit',
-	year: 'numeric',
-	hour: '2-digit',
-	minute: '2-digit',
-	hourCycle: 'h23',
-});
+import { timeFormat } from '../../features/DateTime/DateTime.tsx';
 
 export default function Clock() {
 	const [now, setNow] = useState(() => new Date());
