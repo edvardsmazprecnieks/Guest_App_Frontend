@@ -9,14 +9,18 @@ export type SessionUser = {
 	id: number;
 	email: string;
 	name: string;
+	type: 'HOST' | 'GUEST';
 };
 
-export async function startLogin(email: string): Promise<StartLoginResult> {
+export async function startLogin(
+	email: string,
+	password?: string,
+): Promise<StartLoginResult> {
 	const response = await fetch(`${API_URL}/auth/email/start`, {
 		method: 'POST',
 		credentials: 'include',
 		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({ email }),
+		body: JSON.stringify({ email, password }),
 	});
 
 	if (!response.ok)

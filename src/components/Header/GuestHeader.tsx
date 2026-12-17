@@ -1,5 +1,5 @@
-import { Link, useLocation, useOutletContext } from 'react-router';
-import { logout, type SessionUser } from '../../services/Auth/auth.api.ts';
+import { Link, useLocation } from 'react-router';
+import { logout } from '../../services/Auth/auth.api.ts';
 import Button from '../Button/Button.tsx';
 import styles from './Header.module.css';
 

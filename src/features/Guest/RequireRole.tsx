@@ -1,8 +1,11 @@
 import { Navigate, Outlet } from 'react-router';
 import { useAuth } from '../../services/Auth/useAuth.ts';
 
-export default function RequireGuest() {
+type RequireRoleProps = { userType: 'GUEST' | 'HOST' };
+
+export default function RequireRole({ userType }: RequireRoleProps) {
 	const { user, loading, error } = useAuth();
+	const loginPath = userType === 'HOST' ? '/host/login' : '/guest/login';
 
 	if (loading) return <p>Loading...</p>;
 	if (error)
@@ -12,7 +15,8 @@ export default function RequireGuest() {
 				moment.
 			</p>
 		);
-	if (!user) return <Navigate to="/guest/login" />;
+	if (!user || user.type !== userType)
+		return <Navigate to={loginPath} replace />;
 
 	return <Outlet context={user} />;
 }

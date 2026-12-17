@@ -16,8 +16,8 @@ function LoginCode({ mode = 'guest' }: LoginCodeProps) {
 	const challenge =
 		typeof state?.challenge === 'string' ? state.challenge : null;
 
-	if (mode === 'guest' && !challenge) {
-		return <Navigate to="/guest/login" replace />;
+	if (!challenge) {
+		return <Navigate to={`/${mode}/login`} replace />;
 	}
 
 	async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -37,11 +37,8 @@ function LoginCode({ mode = 'guest' }: LoginCodeProps) {
 			if (!result.ok) {
 				setError(result.error);
 				return;
-			} else {
-				if (mode === 'guest') {
-					navigate('/guest', { replace: true });
-				}
 			}
+			navigate(`/${mode}`, { replace: true });
 		} catch {
 			setError('Code verification failed');
 		} finally {

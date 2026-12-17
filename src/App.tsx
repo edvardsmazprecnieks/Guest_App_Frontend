@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router';
 import GuestLayout from './features/Guest/GuestLayout.tsx';
 import RedirectIfGuest from './features/Guest/RedirectIfGuest.tsx';
-import RequireGuest from './features/Guest/RequireGuest.tsx';
+import RequireRole from './features/Guest/RequireRole.tsx';
 import HostLayout from './features/Host/HostLayout.tsx';
 import LoginCode from './features/Login/LoginCode.tsx';
 import Controls from './pages/Guest/Controls/Controls.tsx';
@@ -22,17 +22,19 @@ function App() {
 		<Routes>
 			<Route path="/" element={<Landing />} />
 			<Route path="/host" element={<HostLayout />}>
-				<Route index element={<HostHome />} />
 				<Route path="login" element={<HostLogin />} />
 				<Route
 					path="login/verify"
 					element={<LoginCode mode="host" />}
 				/>
-				<Route path="add-stay" element={<NewStay />} />
-				<Route path="stay/:id" element={<Stay />} />
-				<Route path="stay/:id/edit" element={<EditStay />} />
-				<Route path="all-guests" element={<AllGuests />} />
-				<Route path="audit" element={<Audit />} />
+				<Route element={<RequireRole userType="HOST" />}>
+					<Route index element={<HostHome />} />
+					<Route path="add-stay" element={<NewStay />} />
+					<Route path="stay/:id" element={<Stay />} />
+					<Route path="stay/:id/edit" element={<EditStay />} />
+					<Route path="all-guests" element={<AllGuests />} />
+					<Route path="audit" element={<Audit />} />
+				</Route>
 			</Route>
 			<Route path="/guest" element={<GuestLayout />}>
 				<Route element={<RedirectIfGuest />}>
@@ -42,7 +44,7 @@ function App() {
 						element={<LoginCode mode="guest" />}
 					/>
 				</Route>
-				<Route element={<RequireGuest />}>
+				<Route element={<RequireRole userType="GUEST" />}>
 					<Route index element={<GuestHome />} />
 					<Route path="home-info" element={<Info />} />
 					<Route path="controls" element={<Controls />} />
