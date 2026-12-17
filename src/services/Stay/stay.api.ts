@@ -1,7 +1,10 @@
 const API_URL = import.meta.env.VITE_API_URL ?? '/api';
 
 export async function getUpcomingStays() {
-	const res = await fetch(`${API_URL}/stays/upcoming`);
+	const res = await fetch(`${API_URL}/stays/upcoming`, {
+		credentials: 'include',
+		method: 'GET',
+	});
 	if (!res.ok) throw new Error('Failed to fetch upcoming stays');
 	return res.json();
 }
@@ -17,13 +20,19 @@ export async function getAllStaysPaginated(
 	const params = new URLSearchParams({ page: String(page) });
 	if (search) params.set('search', search);
 	if (date) params.set('date', date);
-	const res = await fetch(`${API_URL}/stays/all?${params}`, { signal });
+	const res = await fetch(`${API_URL}/stays/all?${params}`, {
+		credentials: 'include',
+		signal,
+	});
 	if (!res.ok) throw new Error('Failed to fetch stays');
 	return res.json();
 }
 
 export async function getStay(id: number) {
-	const res = await fetch(`${API_URL}/stays/${id}`);
+	const res = await fetch(`${API_URL}/stays/${id}`, {
+		method: 'GET',
+		credentials: 'include',
+	});
 	if (!res.ok) throw new Error('Failed to fetch stay');
 	return res.json();
 }
@@ -55,6 +64,7 @@ export async function createStay(input: CreateStayInput): Promise<number> {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(input),
+		credentials: 'include',
 	});
 
 	if (!res.ok) throw new Error('Failed to create stay');
@@ -71,6 +81,7 @@ export async function editStay(
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(input),
+		credentials: 'include',
 	});
 
 	if (!res.ok) throw new Error('Failed to edit stay');
@@ -88,13 +99,17 @@ export async function replaceStayEntities(
 		method: 'PUT',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(input),
+		credentials: 'include',
 	});
 
 	if (!res.ok) throw new Error('Entity exchange failed');
 }
 
 export async function getGuestStayByUserId(userId: number) {
-	const res = await fetch(`${API_URL}/guest/stay/${userId}`);
+	const res = await fetch(`${API_URL}/guest/stay/${userId}`, {
+		method: 'GET',
+		credentials: 'include',
+	});
 	if (!res.ok) throw new Error('Failed to fetch stay');
 	return res.json();
 }
