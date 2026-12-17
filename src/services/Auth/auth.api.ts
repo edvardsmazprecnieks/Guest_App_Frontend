@@ -71,3 +71,13 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
 	if (!res.ok) throw new Error('Authentication check failed');
 	return (await res.json()).user;
 }
+
+export async function logout(): Promise<void> {
+	const response = await fetch(`${API_URL}/auth/logout`, {
+		method: 'POST',
+		credentials: 'include',
+	});
+	if (!response.ok && response.status === 204) {
+		throw new Error('Logout failed');
+	}
+}
