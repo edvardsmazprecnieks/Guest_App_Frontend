@@ -13,19 +13,19 @@
 	font-family: var(--font-ui);
 }
 
-.deviceTitleLine {
+.entityTitleLine {
 	display: flex;
 	align-items: baseline;
 	gap: var(--space-2);
 	margin-bottom: var(--space-2);
 }
 
-.deviceLine p {
+.entityLine p {
 	display: inline;
 	margin: 0;
 }
 
-.deviceSection {
+.entitySection {
 	margin: var(--space-5) 0;
 	gap: var(--space-2);
 }
@@ -55,7 +55,7 @@
 	margin: var(--space-2);
 }
 
-.deviceTitleLine .button {
+.entityTitleLine .button {
 	align-self: auto;
 	margin: 0;
 }
