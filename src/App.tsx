@@ -8,10 +8,10 @@ import Info from './pages/Guest/Info/Info.tsx';
 import GuestLogin from './pages/Guest/Login/GuestLogin.tsx';
 import AllGuests from './pages/Host/AllGuests/AllGuests.tsx';
 import Audit from './pages/Host/Audit/Audit.tsx';
+import EditStay from './pages/Host/EditStay/EditStay.tsx';
 import HostHome from './pages/Host/Home/Home.tsx';
 import HostLogin from './pages/Host/Login/HostLogin.tsx';
 import NewStay from './pages/Host/NewStay/NewStay.tsx';
-import StayConfirmed from './pages/Host/NewStay/StayConfirmed.tsx';
 import Stay from './pages/Host/Stay/Stay.tsx';
 import Landing from './pages/Landing.tsx';
 
@@ -25,7 +25,7 @@ function App() {
 				<Route path="login/verify" element={<LoginCode />} />
 				<Route path="add-stay" element={<NewStay />} />
 				<Route path="stay/:id" element={<Stay />} />
-				<Route path="confirmed/:id" element={<StayConfirmed />} />
+				<Route path="stay/:id/edit" element={<EditStay />} />
 				<Route path="all-guests" element={<AllGuests />} />
 				<Route path="audit" element={<Audit />} />
 			</Route>
