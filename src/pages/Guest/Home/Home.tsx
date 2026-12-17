@@ -9,7 +9,7 @@ function Home() {
 				<Button to="./controls" className={styles.button}>
 					Controls
 				</Button>
-				<p>Control the devices assigned to your stay</p>
+				<p>Control the entities assigned to your stay</p>
 			</div>
 			<div className={styles.selectionContainer}>
 				<Button to="./home-info" className={styles.button}>

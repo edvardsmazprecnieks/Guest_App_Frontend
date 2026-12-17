@@ -1,26 +1,112 @@
-import { useActionState, useState } from 'react';
+import { type CSSProperties, useActionState, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import Button from '../../../components/Button/Button.tsx';
-import DevicesOverlay from './DevicesOverlay.tsx';
+import {
+	type Entity,
+	getStates,
+} from '../../../services/Entities/entities.api.ts';
+import { createStay } from '../../../services/Stay/stay.api.ts';
+import EntitiesOverlay from './EntitiesOverlay.tsx';
 import styles from './NewStay.module.css';
 
-async function saveStay(
-	prevState: { error?: string } | null,
-	formData: FormData,
-) {
-	const name = formData.get('name')?.toString().trim();
-
-	if (!name) {
-		return { error: 'Please enter a name of your guest!' };
-	}
-	// await fetch("/api/profile", {method: "POST", body: formData });
-	return { error: undefined };
-}
+type SaveState = {
+	error: string;
+	submitted: FormData;
+} | null;
 
 function NewStay() {
-	const [state, formAction, isPending] = useActionState(saveStay, null);
+	const navigate = useNavigate();
 	const [showWiFiKey, setShowWiFiKey] = useState(false);
 	const [assignments, setAssignments] = useState<string[]>([]);
 	const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+
+	async function saveStay(
+		_prevState: SaveState,
+		formData: FormData,
+	): Promise<SaveState> {
+		const getData = (dataKey: string) =>
+			String(formData.get(dataKey) ?? '');
+		const dataError = (error: string) => ({ error, submitted: formData });
+
+		const name = getData('name').trim();
+		const email = getData('email').trim();
+
+		const arrival = new Date(getData('timeFrom'));
+		const departure = new Date(getData('timeTo'));
+
+		if (!name) {
+			return dataError('Please enter a name of your guest!');
+		}
+		if (!email) {
+			return dataError('Please enter e-mail of your guest!');
+		}
+
+		if (
+			Number.isNaN(arrival.getTime()) ||
+			Number.isNaN(departure.getTime())
+		) {
+			return dataError(
+				'Please enter departure and arrival time of your guest',
+			);
+		}
+		if (departure <= arrival) {
+			return dataError('Stay should end after it begins');
+		}
+
+		const arrivalTime = arrival.toISOString();
+		const departureTime = departure.toISOString();
+
+		try {
+			const stayId = await createStay({
+				name,
+				email,
+				arrivalTime,
+				departureTime,
+				entities: assignments.map((haEntity) => ({ haEntity })),
+				instructions: getData('instructions').trim() || undefined,
+				wifiName: getData('WiFiUser').trim() || undefined,
+				wifiPassword: getData('WiFiPass').trim() || undefined,
+			});
+			navigate(`/host/stay/${stayId}`, { replace: true });
+			return null;
+		} catch (error) {
+			return dataError(
+				error instanceof Error
+					? error.message
+					: 'Failed to create stay.',
+			);
+		}
+	}
+
+	const [state, formAction, isPending] = useActionState(saveStay, null);
+
+	const submittedValue = (name: string) =>
+		String(state?.submitted.get(name) ?? '');
+
+	const [entities, setEntities] = useState<Entity[] | null>(null);
+	const [entitiesError, setEntitiesError] = useState<string | null>(null);
+
+	useEffect(() => {
+		let ignore = false;
+
+		getStates()
+			.then((data) => {
+				if (!ignore) setEntities(data);
+			})
+			.catch((error: unknown) => {
+				if (!ignore) {
+					setEntitiesError(
+						error instanceof Error
+							? error.message
+							: 'Failed to load entities',
+					);
+				}
+			});
+
+		return () => {
+			ignore = true;
+		};
+	}, []);
 
 	return (
 		<div className={styles.page}>
@@ -34,6 +120,8 @@ function NewStay() {
 						name="name"
 						type="text"
 						disabled={isPending || isOverlayOpen}
+						required
+						defaultValue={submittedValue('name')}
 					/>
 					<label htmlFor="timeFrom" className={styles.label}>
 						Stay from
@@ -43,6 +131,8 @@ function NewStay() {
 						name="timeFrom"
 						type="datetime-local"
 						disabled={isPending || isOverlayOpen}
+						required
+						defaultValue={submittedValue('timeFrom')}
 					/>
 					<label htmlFor="timeTo" className={styles.label}>
 						Stay until
@@ -52,6 +142,8 @@ function NewStay() {
 						name="timeTo"
 						type="datetime-local"
 						disabled={isPending || isOverlayOpen}
+						required
+						defaultValue={submittedValue('timeTo')}
 					/>
 					<label htmlFor="email" className={styles.label}>
 						E-mail
@@ -61,6 +153,8 @@ function NewStay() {
 						name="email"
 						type="email"
 						disabled={isPending || isOverlayOpen}
+						required
+						defaultValue={submittedValue('email')}
 					/>
 				</div>
 				<Button
@@ -84,6 +178,7 @@ function NewStay() {
 						name="WiFiUser"
 						type="text"
 						disabled={isPending || isOverlayOpen}
+						defaultValue={submittedValue('WiFiUser')}
 					/>
 					<label htmlFor="WiFiPass" className={styles.label}>
 						Wi-Fi password
@@ -101,9 +196,10 @@ function NewStay() {
 									WebkitTextSecurity: showWiFiKey
 										? 'none'
 										: 'disc',
-								} as React.CSSProperties
+								} as CSSProperties
 							}
 							disabled={isPending || isOverlayOpen}
+							defaultValue={submittedValue('WiFiPass')}
 						/>
 						<Button
 							type="button"
@@ -123,21 +219,22 @@ function NewStay() {
 					placeholder={
 						'Enter house instructions (like, how to sort trash etc.) here...'
 					}
+					defaultValue={submittedValue('instructions')}
 				/>
+				{state?.error && <p>{state.error}</p>}
 				<Button
 					type="submit"
 					disabled={isOverlayOpen}
 					className={styles.button}
 				>
-					Save
-				</Button>
-				<Button className={styles.button} to="../confirmed">
-					Save
+					{isPending ? 'Saving...' : 'Save'}
 				</Button>
 			</form>
 
 			{isOverlayOpen && (
-				<DevicesOverlay
+				<EntitiesOverlay
+					entities={entities}
+					error={entitiesError}
 					initialSelected={assignments}
 					onConfirm={(nextSelected) => {
 						setAssignments(nextSelected);
