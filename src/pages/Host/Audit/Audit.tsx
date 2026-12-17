@@ -21,7 +21,6 @@ function Audit() {
 	const [error, setError] = useState<string | null>(null);
 	const [searchInput, setSearchInput] = useState('');
 	const [search, setSearch] = useState('');
-	const [result, setResult] = useState('all');
 	const [refreshKey, setRefreshKey] = useState(0);
 	const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
 
@@ -35,7 +34,7 @@ function Audit() {
 			try {
 				const data = await getAuditPaginated(pageToLoad, {
 					search,
-					result,
+					result: 'all',
 					signal,
 				});
 				if (signal.aborted) return;
@@ -51,7 +50,7 @@ function Audit() {
 		}
 		void load();
 		return () => controller.abort();
-	}, [pageToLoad, search, result, refreshKey]);
+	}, [pageToLoad, search, refreshKey]);
 	return (
 		<>
 			<div className={styles.titleBar}>
