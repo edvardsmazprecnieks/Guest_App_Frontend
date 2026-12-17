@@ -6,7 +6,7 @@
 	margin-top: var(--space-5);
 	margin-bottom: var(--space-5);
 }
-.searchAndDateBar div {
+.searchAndDateBar form {
 	display: flex;
 	align-items: stretch;
 }
@@ -26,7 +26,7 @@
 
 .tableHeadingBar {
 	display: grid;
-	grid-template-columns: 3fr 1fr;
+	grid-template-columns: 1fr 2fr 1fr;
 	align-items: center;
 	width: 100%;
 	margin-top: var(--space-5);
@@ -45,11 +45,20 @@
 	margin: 1px;
 }
 
+.clearButton {
+	max-width: 60%;
+	margin-inline: auto;
+}
+
+.addGuestButton {
+	grid-column: 3;
+}
+
 .searchAndDateBar button {
 	margin-left: var(--space-2);
 }
 
-.dateBar p {
+.dateBar label {
 	margin-right: var(--space-2);
 }
 
