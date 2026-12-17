@@ -1,39 +1,35 @@
+import { useEffect, useState } from 'react';
 import Button from '../../../components/Button/Button.tsx';
 import Clock from '../../../components/Clock/Clock.tsx';
 import StayTable, {
 	type StayRow,
 } from '../../../components/StayTable/StayTable.tsx';
+import { getUpcomingStays } from '../../../services/Stay/stay.api.ts';
 import styles from './Home.module.css';
 
-const mockStays: StayRow[] = [
-	{
-		id: 1,
-		guestName: 'Agnese',
-		dateRange: '16.11.2026, 17:30 – 27.11.2026, 21:00',
-	},
-	{
-		id: 2,
-		guestName: 'Anna',
-		dateRange: '26.11.2026, 18:30 – 30.11.2026, 07:00',
-	},
-	{
-		id: 3,
-		guestName: 'Wilhelm',
-		dateRange: '05.12.2026, 01:30 – 11.12.2026, 09:00',
-	},
-	{
-		id: 4,
-		guestName: 'Agnese',
-		dateRange: '16.11.2026, 17:30 – 27.11.2026, 21:00',
-	},
-	{
-		id: 5,
-		guestName: 'Anna',
-		dateRange: '26.11.2026, 18:30 – 30.11.2026, 07:00',
-	},
-];
-
 function Home() {
+	const [stays, setStays] = useState<StayRow[]>([]);
+	const [error, setError] = useState<string | null>(null);
+
+	useEffect(() => {
+		setError(null);
+		async function loadStays() {
+			try {
+				const upcomingStays = await getUpcomingStays();
+				setStays(upcomingStays);
+			} catch (error) {
+				console.log(error);
+				setError('Could not load upcoming stays');
+			}
+		}
+
+		void loadStays();
+
+		return () => {};
+	}, []);
+
+	if (error) return <p>{error}</p>;
+
 	return (
 		<div className={styles.homePage}>
 			<div className={styles.topBar}>
@@ -53,7 +49,11 @@ function Home() {
 					+ Guest
 				</Button>
 			</div>
-			<StayTable stays={mockStays} />
+			{!stays || stays.length === 0 ? (
+				<p>Currently no ongoing or upcoming stays.</p>
+			) : (
+				<StayTable stays={stays} />
+			)}
 		</div>
 	);
 }
