@@ -22,7 +22,10 @@ function App() {
 			<Route path="/host" element={<HostLayout />}>
 				<Route index element={<HostHome />} />
 				<Route path="login" element={<HostLogin />} />
-				<Route path="login/verify" element={<LoginCode />} />
+				<Route
+					path="login/verify"
+					element={<LoginCode mode="host" />}
+				/>
 				<Route path="add-stay" element={<NewStay />} />
 				<Route path="stay/:id" element={<Stay />} />
 				<Route path="stay/:id/edit" element={<EditStay />} />
@@ -32,7 +35,10 @@ function App() {
 			<Route path="/guest" element={<GuestLayout />}>
 				<Route index element={<GuestHome />} />
 				<Route path="login" element={<GuestLogin />} />
-				<Route path="login/verify" element={<LoginCode />} />
+				<Route
+					path="login/verify"
+					element={<LoginCode mode="guest" />}
+				/>
 				<Route path="home-info" element={<Info />} />
 				<Route path="controls" element={<Controls />} />
 			</Route>
