@@ -85,3 +85,29 @@ export async function logout(): Promise<void> {
 		throw new Error('Logout failed');
 	}
 }
+
+export async function hostSetupNeeded(): Promise<boolean> {
+	const response = await fetch(`${API_URL}/auth/hostsetup`, {
+		method: 'GET',
+		credentials: 'include',
+		headers: { 'Content-Type': 'application/json' },
+	});
+	if (!response.ok) return false;
+	return (await response.json()).needed === true;
+}
+
+export async function hostSetup(
+	name: string,
+	email: string,
+	password: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+	const response = await fetch(`${API_URL}/auth/hostsetup`, {
+		method: 'POST',
+		credentials: 'include',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ name, email, password }),
+	});
+	if (response.ok) return { ok: true };
+	const data = await response.json().catch(() => null);
+	return { ok: false, error: data?.error ?? 'Host sign-up failed' };
+}

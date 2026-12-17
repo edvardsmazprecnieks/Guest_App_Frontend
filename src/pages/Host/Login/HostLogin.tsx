@@ -1,8 +1,12 @@
-import { type SubmitEvent, useState } from 'react';
+import { type SubmitEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import Button from '../../../components/Button/Button.tsx';
 import styles from '../../../features/Login/Login.module.css';
-import { startLogin } from '../../../services/Auth/auth.api.ts';
+import {
+	hostSetupNeeded,
+	startLogin,
+} from '../../../services/Auth/auth.api.ts';
+import HostSignup from './HostSignup.tsx';
 
 function HostLogin() {
 	const navigate = useNavigate();
@@ -37,6 +41,17 @@ function HostLogin() {
 			setPending(false);
 		}
 	}
+	const [needsSetup, setNeedsSetup] = useState<boolean | null>(null);
+
+	useEffect(() => {
+		hostSetupNeeded()
+			.then(setNeedsSetup)
+			.catch(() => setNeedsSetup(false));
+	}, []);
+
+	if (needsSetup === null) return <p>Loading...</p>;
+	if (needsSetup) return <HostSignup onDone={() => setNeedsSetup(false)} />;
+
 	return (
 		<div>
 			<h2 className={styles.welcome}>Welcome, Host!</h2>
