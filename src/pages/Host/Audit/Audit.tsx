@@ -1,95 +1,160 @@
+import { useEffect, useState } from 'react';
 import Button from '../../../components/Button/Button.tsx';
+import { getAuditPaginated } from '../../../services/Audit/audit.api.ts';
 import styles from './Audit.module.css';
 
+type AuditRow = {
+	id: number;
+	timestamp: string;
+	guestName: string;
+	entityName: string;
+	result: boolean;
+	action: string;
+};
+
 function Audit() {
+	const [rows, setRows] = useState<AuditRow[]>([]);
+	const [page, setPage] = useState(1);
+	const [pageToLoad, setPageToLoad] = useState(1);
+	const [pageCount, setPageCount] = useState(1);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState<string | null>(null);
+	const [searchInput, setSearchInput] = useState('');
+	const [search, setSearch] = useState('');
+	const [result, setResult] = useState('all');
+	const [refreshKey, setRefreshKey] = useState(0);
+	const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
+
+	useEffect(() => {
+		const controller = new AbortController();
+		const { signal } = controller;
+		setLoading(true);
+		setError(null);
+
+		async function load() {
+			try {
+				const data = await getAuditPaginated(pageToLoad, {
+					search,
+					result,
+					signal,
+				});
+				if (signal.aborted) return;
+				setRows(data.auditData);
+				setPage(data.page);
+				setPageCount(data.pageCount);
+				setLastRefresh(new Date());
+			} catch {
+				if (!signal.aborted) setError('Could not load audit log');
+			} finally {
+				if (!signal.aborted) setLoading(false);
+			}
+		}
+		void load();
+		return () => controller.abort();
+	}, [pageToLoad, search, result, refreshKey]);
 	return (
 		<>
 			<div className={styles.titleBar}>
 				<h2>Audit Log</h2>
-				<Button type="button" className={styles.refreshButton}>
+				<Button
+					type="button"
+					className={styles.refreshButton}
+					onClick={() => setRefreshKey((key) => key + 1)}
+				>
 					Refresh
 				</Button>
 			</div>
 			<div className={styles.filterBar}>
-				<div className={styles.search}>
-					<label htmlFor="guest-search">Search</label>
-					<input type="search" id="guest-search" />
-				</div>
-				<div className={styles.resultFilter}>
-					<label htmlFor="result-select">Result</label>
-					<select id="result-select" name="result-select">
-						<option value="all">All</option>
-						<option value="success">Success</option>
-						<option value="failure">Failure</option>
-						<option value="outside-limit">Outside Limit</option>
-					</select>
-				</div>
-				<p>Last refresh 5 minutes ago</p>
+				<form
+					className={styles.search}
+					onSubmit={(event) => {
+						event.preventDefault();
+						setSearch(searchInput.trim());
+						setPageToLoad(1);
+					}}
+				>
+					<input
+						type="search"
+						id="guest-search"
+						value={searchInput}
+						onChange={(event) => setSearchInput(event.target.value)}
+					/>
+					<button type="submit">Search</button>
+				</form>
+				{/*<div className={styles.resultFilter}>*/}
+				{/*	<label htmlFor="result-select">Result</label>*/}
+				{/*	<select id="result-select" name="result-select">*/}
+				{/*		<option value="all">All</option>*/}
+				{/*		<option value="success">Success</option>*/}
+				{/*		<option value="failure">Failure</option>*/}
+				{/*		/!*<option value="outside-limit">Outside Limit</option>*!/*/}
+				{/*	</select>*/}
+				{/*</div>*/}
+				<p>
+					{lastRefresh
+						? `Last refresh ${lastRefresh.toLocaleTimeString('de-DE')}`
+						: ''}
+				</p>
 			</div>
-			<table className={styles.table}>
-				<thead>
-					<tr>
-						<th scope="col">Time</th>
-						<th scope="col">Guest</th>
-						<th scope="col">Entity</th>
-						<th scope="col">Result</th>
-						<th scope="col">Action</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td>17.10.2026 19:01:52</td>
-						<td>Agnese</td>
-						<td>Bedroom heating</td>
-						<td>Success</td>
-						<td>On, 19.5</td>
-					</tr>
-					<tr>
-						<td>16.10.2026 11:15:01</td>
-						<td>Agnese</td>
-						<td>Bedroom heating</td>
-						<td>Outside limit</td>
-						<td>On, 27.0</td>
-					</tr>
-					<tr>
-						<td>12.10.2026 14:34:29</td>
-						<td>CleaningCo</td>
-						<td>Bedroom light</td>
-						<td>Failure</td>
-						<td>On</td>
-					</tr>
-					<tr>
-						<td>17.10.2026 19:01:52</td>
-						<td>Agnese</td>
-						<td>Bedroom heating</td>
-						<td>Success</td>
-						<td>On, 19.5</td>
-					</tr>
-					<tr>
-						<td>16.10.2026 11:15:01</td>
-						<td>Agnese</td>
-						<td>Bedroom heating</td>
-						<td>Outside limit</td>
-						<td>On, 27.0</td>
-					</tr>
-					<tr>
-						<td>12.10.2026 14:34:29</td>
-						<td>CleaningCo</td>
-						<td>Bedroom light</td>
-						<td>Failure</td>
-						<td>On</td>
-					</tr>
-				</tbody>
-			</table>
-			<div className={styles.previousAndNextContainer}>
-				<Button className={styles.button} type="button">
-					Previous
-				</Button>
-				<p>Page 2 / 5</p>
-				<Button className={styles.button} type="button">
-					Next
-				</Button>
-			</div>
+			{loading ? (
+				<p>Loading audit log...</p>
+			) : error ? (
+				<p>{error}</p>
+			) : rows.length === 0 ? (
+				<p>No audit entries found.</p>
+			) : (
+				<>
+					<table className={styles.table}>
+						<thead>
+							<tr>
+								<th scope="col">Time</th>
+								<th scope="col">Guest</th>
+								<th scope="col">Entity</th>
+								<th scope="col">Result</th>
+								<th scope="col">Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							{rows.map((row) => (
+								<tr key={row.id}>
+									<td>
+										{new Date(row.timestamp).toLocaleString(
+											'de-DE',
+										)}
+									</td>
+									<td>{row.guestName}</td>
+									<td>{row.entityName}</td>
+									<td>
+										{row.result ? 'Success' : 'Failure'}
+									</td>
+									<td>{row.action}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+					<div className={styles.previousAndNextContainer}>
+						<Button
+							className={styles.button}
+							type="button"
+							disabled={page <= 1}
+							onClick={() => setPageToLoad(page - 1)}
+						>
+							Previous
+						</Button>
+						<p>
+							Page {page} / {pageCount}
+						</p>
+						<Button
+							className={styles.button}
+							type="button"
+							disabled={page >= pageCount}
+							onClick={() => setPageToLoad(page + 1)}
+						>
+							Next
+						</Button>
+					</div>
+				</>
+			)}
 		</>
 	);
 }
