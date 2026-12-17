@@ -1,10 +1,12 @@
+import { formatStayDateTime } from '../../features/DateTime/DateTime.tsx';
 import Button from '../Button/Button.tsx';
 import styles from './StayTable.module.css';
 
 export type StayRow = {
 	id: number;
 	guestName: string;
-	dateRange: string;
+	stayFrom: string;
+	stayTo: string;
 };
 
 export default function StayTable({ stays }: { stays: readonly StayRow[] }) {
@@ -19,10 +21,13 @@ export default function StayTable({ stays }: { stays: readonly StayRow[] }) {
 					</tr>
 				</thead>
 				<tbody>
-					{stays.map(({ id, guestName, dateRange }) => (
+					{stays.map(({ id, guestName, stayFrom, stayTo }) => (
 						<tr key={id}>
 							<th scope="row">{guestName}</th>
-							<td>{dateRange}</td>
+							<td>
+								{formatStayDateTime(stayFrom)} -{' '}
+								{formatStayDateTime(stayTo)}
+							</td>
 							<td>
 								<Button
 									className={styles.button}
