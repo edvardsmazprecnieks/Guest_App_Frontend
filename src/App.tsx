@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router';
 import GuestLayout from './features/Guest/GuestLayout.tsx';
+import RedirectIfGuest from './features/Guest/RedirectIfGuest.tsx';
 import RequireGuest from './features/Guest/RequireGuest.tsx';
 import HostLayout from './features/Host/HostLayout.tsx';
 import LoginCode from './features/Login/LoginCode.tsx';
@@ -34,11 +35,13 @@ function App() {
 				<Route path="audit" element={<Audit />} />
 			</Route>
 			<Route path="/guest" element={<GuestLayout />}>
-				<Route path="login" element={<GuestLogin />} />
-				<Route
-					path="login/verify"
-					element={<LoginCode mode="guest" />}
-				/>
+				<Route element={<RedirectIfGuest />}>
+					<Route path="login" element={<GuestLogin />} />
+					<Route
+						path="login/verify"
+						element={<LoginCode mode="guest" />}
+					/>
+				</Route>
 				<Route element={<RequireGuest />}>
 					<Route index element={<GuestHome />} />
 					<Route path="home-info" element={<Info />} />
