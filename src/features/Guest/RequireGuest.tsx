@@ -14,5 +14,5 @@ export default function RequireGuest() {
 		);
 	if (!user) return <Navigate to="/guest/login" />;
 
-	return <Outlet />;
+	return <Outlet context={user} />;
 }

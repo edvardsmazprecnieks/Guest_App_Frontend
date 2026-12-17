@@ -8,6 +8,7 @@ type VerifyLoginResult = { ok: true } | { ok: false; error: string };
 export type SessionUser = {
 	id: number;
 	email: string;
+	name: string;
 };
 
 export async function startLogin(email: string): Promise<StartLoginResult> {
